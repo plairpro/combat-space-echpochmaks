@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "check": "node check.mjs"
+    "check": "node check.mjs",
+    "pages": "node build-pages.mjs",
+    "test:physics": "node test-physics.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

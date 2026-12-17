@@ -2,11 +2,16 @@
 
 Браузерная PvP-арена для большого экрана. Игроки входят по QR-коду с телефона, выбирают аватар или делают селфи, задают имя и расположение камня, ножниц и бумаги. Бойцы сражаются автоматически.
 
-[Открыть работающую арену](https://combat-space-echpochmaks.timurfazullin.chatgpt.site/)
+[Открыть игру на GitHub Pages](https://plairpro.github.io/combat-space-echpochmaks/)
+
+GitHub Pages отдаёт интерфейс и медиа. Общая арена и API работают на [сервере игры](https://combat-space-echpochmaks.timurfazullin.chatgpt.site/). QR-код открывает форму входа на GitHub Pages.
 
 ## Состав проекта
 
-- `index.js` — интерфейс, физика, API и встроенные медиафайлы.
+- `index.html` и файлы медиа — версия для GitHub Pages.
+- `index.js` — серверная физика, API и встроенные медиафайлы.
+- `build-pages.mjs` — пересоздание статической версии из исходника.
+- `test-physics.mjs` — проверки правил, радиусов, защиты и импульса.
 - `0000_arena.sql` — схема базы D1.
 - `wrangler.toml` — конфигурация Cloudflare Worker.
 - `set-join-url.py` — замена QR-кода для своего адреса.
@@ -43,3 +48,5 @@ python3 set-join-url.py https://YOUR-WORKER.workers.dev/
 ```
 
 Проверка синтаксиса и основных маршрутов доступна командой `npm run check`. Для камеры нужен защищённый контекст HTTPS или localhost. Браузер может потребовать первое нажатие для включения звука.
+
+Для обновления статической версии после изменения `index.js` выполните `npm run pages`. Проверки физики запускаются командой `npm run test:physics`. QR-код хранится в `qr.svg`.
