@@ -22,10 +22,6 @@ html.join-mode #close{display:none}
 #capture{width:100%;border:0;border-radius:10px;padding:15px 20px;background:#ffbc64;color:#151013;font-size:17px;font-weight:800}
 @media(max-width:700px){.sidebar .rank{margin-top:14px}}
 .weapon{display:grid;place-items:center;padding:0;line-height:1;font-size:18px} .music-toggle{pointer-events:auto;background:#111724d9;border:1px solid #ffffff22;border-radius:8px;color:#e5e9f4;padding:8px 11px;font-size:12px;cursor:pointer}.music-toggle span{margin-left:4px}html.join-mode .music-toggle{display:none!important}.music-toggle{position:fixed;top:20px;right:24px;width:42px;height:42px;padding:9px;display:grid;place-items:center;z-index:5}.music-toggle svg{width:24px;height:24px}.music-toggle[aria-pressed="true"] .sound-waves,.music-toggle[aria-pressed="false"] .sound-mute{display:none}@media(max-width:700px){.music-toggle{top:12px;right:12px}} .avatar-select{margin:0 0 15px}.avatar-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.avatar-choice{padding:2px;aspect-ratio:1;border:1px solid #ffffff30;background:#182033;border-radius:8px;overflow:hidden}.avatar-choice img{display:block;width:100%;height:100%;object-fit:cover;border-radius:5px}.avatar-choice[aria-pressed="true"]{border:2px solid #ffc777;box-shadow:0 0 0 1px #ffc777}.avatar-choice:focus-visible{outline:2px solid #ffdc9b;outline-offset:2px}@media(max-width:360px){.avatar-grid{grid-template-columns:repeat(4,1fr)}} .sidebar .rank,.sidebar .feed,.sidebar .qr{background:rgba(17,23,36,.56);backdrop-filter:none} 
-#hud .sidebar{min-height:calc(100dvh - 36px)}
-.studio-badge{display:block;width:180px;max-width:100%;margin-top:auto;pointer-events:auto;line-height:0;border-radius:8px}
-.studio-badge img{display:block;width:100%;height:auto}
-@media(max-width:700px){#hud .sidebar{min-height:calc(100dvh - 20px)}.studio-badge{width:145px}}
 @media(max-height:560px){.sidebar .brand{width:125px}.sidebar .rank{margin-top:4px}.sidebar .rankrow{margin:1px 0}.sidebar .feed .event{margin:2px 0}.sidebar .qr img{width:45px;height:45px}}
 </style></head><body>
 <canvas id="space"></canvas>
@@ -36,7 +32,6 @@ html.join-mode #close{display:none}
  <div class="panel feed"><div id="feed">Ожидаем первый бой</div></div>
  <a class="qr" href="?join=1" aria-label="В бой!"><img src="./qr.svg" alt="QR-код входа"><b>В бой!</b></a>
  <button id="music-toggle" class="music-toggle" type="button" aria-pressed="true" aria-label="Выключить музыку" title="Выключить музыку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-waves" d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.8 7.8 0 0 1 0 11"/><path class="sound-mute" d="m3 3 18 18"/></svg></button><div class="panel me" id="me"></div>
- <a class="studio-badge" href="https://www.plair.pro/studio/" target="_blank" rel="noopener noreferrer" aria-label="Plair Studio"><img src="./plair-studio.webp" alt="Plair Studio"></a>
 </aside></div>
 <div class="toast" id="toast"></div>
 <div class="camera-stage" id="camera-stage" aria-label="Съёмка селфи"><div class="camera-head"><button type="button" id="camera-cancel" aria-label="Закрыть камеру">×</button></div><div class="camera-view"><video id="video" playsinline autoplay muted></video></div><div class="camera-actions"><button type="button" id="capture">Сфотографировать</button></div></div>
