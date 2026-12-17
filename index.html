@@ -163,8 +163,8 @@ $('capture').onclick=setPhoto;$('camera-cancel').onclick=stopCam;
 document.querySelectorAll('.avatar-choice').forEach(b=>b.onclick=()=>{stopCam();photo='/avatar/'+b.dataset.avatar+'.webp';document.querySelectorAll('.avatar-choice').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('face').innerHTML='<img alt="Выбранный аватар" src="'+assetPhoto(photo)+'">';$('error').textContent=''});
 $('name').oninput=()=>{let v=[...$('name').value].slice(0,12).join('');$('name').value=v;$('length').textContent=[...v].length+'/12';showColor();let problem=v.trim()?nameProblem(v):'';$('name').setAttribute('aria-invalid',String(!!problem));$('name-error').textContent=problem};
 $('submit').onclick=async()=>{if(energy.reduce((a,b)=>a+b,0)!==10){$('error').textContent='Распредели все 10 единиц энергии';return}let name=$('name').value.trim();let problem=nameProblem(name);if(problem){$('name-error').textContent=problem;$('name').focus();return}if(!photo||!name||!$('consent').checked){$('error').textContent=!photo?'Выбери аватар или сделай селфи':!name?'Введи имя бойца':'Подтверди показ фото на арене';return}$('submit').disabled=true;try{await action('/api/join',{name,photo,order,color:chosenColor,engine,energy});closeForm();toast('Ты в бою! Сражения идут автоматически')}catch(e){$('error').textContent=e.message}finally{$('submit').disabled=false}};
-let engine=0,energy=[5,2,3],trained=false;
-const builds=[[5,2,3],[2,5,3],[3,3,4],[4,2,4]];
+let engine=0,energy=[7,3],trained=false;
+const builds=[[7,3],[3,7],[5,5],[6,4]];
 function updateBuild(){
  const total=energy.reduce((a,b)=>a+b,0);
  $('energy').textContent=total+' / 10';
@@ -172,21 +172,27 @@ function updateBuild(){
  Array.from($('power').children).forEach((row,i)=>{
   row.children[1].disabled=energy[i]===0;
   row.children[2].textContent=energy[i];
-  row.children[3].disabled=energy[i]===5||total===10;
+  row.children[3].disabled=energy[i]===10;
  });
 }
 function preview(t){
  if(!$('overlay').classList.contains('open'))return;
- const c=$('route').getContext('2d'),u=(t*(.00016+.000038*energy[0]))%1;
+ const c=$('route').getContext('2d'),u=(t*(.00016+.000019*energy[0]))%1;
  c.clearRect(0,0,640,188);
  function route(s){
+  if(engine===1){
+   const angle=Math.log1p(1.7*s)/.068;
+   const radius=(24-energy[1]*.8)*(1+1.7*s);
+   return [320+radius*Math.cos(angle),94+radius*Math.sin(angle)]
+  }
+  if(engine===3)return [46+500*s,94+52*Math.sin(5.5*s)];
   if(engine===2)return [320-202*Math.cos(TAU*s),94+56*Math.sin(TAU*s)];
   return [46+548*s,engine===0?142-96*s:engine===3?142-100*s*s:94];
  }
  c.strokeStyle='#ffcf80';c.lineWidth=3;c.setLineDash([6,10]);c.beginPath();
  for(let i=0;i<=100;i++)c.lineTo(...route(i/100));c.stroke();c.setLineDash([]);
- if(engine>=2){c.fillStyle=engine===2?'#859fd1':'#ff8480';c.beginPath();c.arc(engine===2?320:594,engine===2?94:42,12,0,TAU);c.fill()}
- c.save();c.translate(...route(u));c.rotate(t*(energy[1]*.00023+(engine===1?.00088:0)));
+ if(engine>=2){c.fillStyle=engine===2?'#859fd1':'#ff8480';c.beginPath();c.arc(engine===2?320:100+500*u,engine===2?94:94+52*Math.sin(5.5*(u+.108)),12,0,TAU);c.fill()}
+ c.save();c.translate(...route(u));c.rotate(t*(energy[1]*.000115+(engine===1?.00088:0)));
  if(pastry.naturalWidth)c.drawImage(pastry,-26,-30,52,52);
  c.restore();requestAnimationFrame(preview);
 }
@@ -195,9 +201,9 @@ function initBuild(){
   const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+s.split(' ')[0]+'</b>'+s.split(' ')[1];
   b.onclick=()=>{engine=i;if(!trained)energy=builds[i].slice();updateBuild()};$('engines').append(b)
  });
- ['Скорость','Вращение','Масса'].forEach((s,i)=>{
+ ['Скорость','Вращение'].forEach((s,i)=>{
   const row=document.createElement('div');row.innerHTML='<span>'+s+'</span><button type="button" aria-label="Уменьшить '+s+'">−</button><output></output><button type="button" aria-label="Увеличить '+s+'">+</button>';
-  for(const n of [1,3])row.children[n].onclick=()=>{energy[i]+=n-2;trained=true;updateBuild()};
+  for(const n of [1,3])row.children[n].onclick=()=>{energy[i]+=n-2;energy[1-i]=10-energy[i];trained=true;updateBuild()};
   $('power').append(row)
  });updateBuild();
 }
