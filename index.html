@@ -82,12 +82,12 @@ html.viewer-mode #hud{padding-top:max(22px,calc(env(safe-area-inset-top) + 10px)
  <div class="panel rank"><div class="label">Лидеры</div><div id="rank">Подключение…</div></div>
  <div class="panel feed"><div id="feed">…</div></div>
  <a class="qr" href="?join=1" aria-label="В бой!"><img src="./qr.svg" alt="QR-код входа"><b>В бой!</b></a>
- <button type="button" id="viewer-rotate" hidden aria-label="Удерживай для поворота по часовой стрелке" aria-pressed="false"><span aria-hidden="true">⟳</span> Поворот <small id="viewer-fighter"></small></button>
+ <button type="button" id="viewer-rotate" hidden aria-label="Включить поворот по часовой стрелке" aria-pressed="false"><span aria-hidden="true">⟳</span><span id="viewer-rotate-label">Поворот</span> <small id="viewer-fighter"></small></button>
  <button id="music-toggle" class="music-toggle" type="button" aria-pressed="true" aria-label="Выключить музыку" title="Выключить музыку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-waves" d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.8 7.8 0 0 1 0 11"/><path class="sound-mute" d="m3 3 18 18"/></svg></button><div class="panel me" id="me"></div>
 </aside></div>
 <div class="toast" id="toast"></div>
 <div class="camera-stage" id="camera-stage" aria-label="Съёмка селфи"><div class="camera-head"><button type="button" id="camera-cancel" aria-label="Закрыть камеру">×</button></div><div class="camera-view"><video id="video" playsinline autoplay muted></video></div><div class="camera-actions"><button type="button" id="capture">Сфотографировать</button></div></div>
-<div class="join-success" id="join-success"><div class="success-card"><section hidden id="result"><div id="stats"></div><button id="again" aria-label="Ещё раз">↻</button></section><div id="successText"><span class="control-logo" role="img" aria-label="Космические Эчпочмаки"><img src="./logo.webp" alt=""></span><div class="control-player"><img id="control-avatar" alt="Аватар бойца"><span id="control-hp" aria-label="Здоровье">♥︎ 5</span></div><button type="button" id="rotate-control" aria-label="Удерживай для поворота по часовой стрелке"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M49 23a21 21 0 1 0 2 17M49 10v15H34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Поворот</span></button><small id="control-latency" aria-live="off">Связь…</small><a class="join-view-link" href="./?view=1">Смотреть бои</a></div></div></div>
+<div class="join-success" id="join-success"><div class="success-card"><section hidden id="result"><div id="stats"></div><button id="again" aria-label="Ещё раз">↻</button></section><div id="successText"><span class="control-logo" role="img" aria-label="Космические Эчпочмаки"><img src="./logo.webp" alt=""></span><div class="control-player"><img id="control-avatar" alt="Аватар бойца"><span id="control-hp" aria-label="Здоровье">♥︎ 5</span></div><button type="button" id="rotate-control" aria-label="Включить поворот по часовой стрелке"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M49 23a21 21 0 1 0 2 17M49 10v15H34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="rotate-label">Поворот</span></button><small id="control-latency" aria-live="off">Связь…</small><a class="join-view-link" href="./?view=1">Смотреть бои</a></div></div></div>
 <div class="overlay" id="overlay"><div class="form"><button class="close" id="close" aria-label="Закрыть">×</button><h2>Твой эчпочмак</h2><p>Выбери аватар или сделай селфи, затем выбери оружие.</p><div class="create-preview"><img class="preview-pastry" src="./pastry.webp" alt="Эчпочмак"><div class="face" id="face">☺</div><button class="weapon" data-i="0" aria-label="Верхнее оружие"></button><button class="weapon" data-i="1" aria-label="Правое оружие"></button><button class="weapon" data-i="2" aria-label="Левое оружие"></button></div><div class="tiptext">Нажми на эмодзи, чтобы поменять оружие местами</div><div class="actions"><button class="secondary" id="camera">Сделать селфи</button></div><div class="avatar-select"><div class="field">Или выбери аватар</div><div class="avatar-grid" role="group" aria-label="Выбрать аватар"><button type="button" class="avatar-choice" data-avatar="0" aria-label="Аватар 1" aria-pressed="false"><img src="./avatar-0.webp" alt=""></button><button type="button" class="avatar-choice" data-avatar="1" aria-label="Аватар 2" aria-pressed="false"><img src="./avatar-1.webp" alt=""></button><button type="button" class="avatar-choice" data-avatar="2" aria-label="Аватар 3" aria-pressed="false"><img src="./avatar-2.webp" alt=""></button><button type="button" class="avatar-choice" data-avatar="3" aria-label="Аватар 4" aria-pressed="false"><img src="./avatar-3.webp" alt=""></button><button type="button" class="avatar-choice" data-avatar="4" aria-label="Аватар 5" aria-pressed="false"><img src="./avatar-4.webp" alt=""></button><button type="button" class="avatar-choice" data-avatar="5" aria-label="Аватар 6" aria-pressed="false"><img src="./avatar-5.webp" alt=""></button><button type="button" class="avatar-choice" data-avatar="6" aria-label="Аватар 7" aria-pressed="false"><img src="./avatar-6.webp" alt=""></button><button type="button" class="avatar-choice" data-avatar="7" aria-label="Аватар 8" aria-pressed="false"><img src="./avatar-7.webp" alt=""></button></div></div><label class="field" for="name">Имя бойца <span id="length">0/12</span></label><input id="name" type="text" maxlength="24" placeholder="Например, Батыр" autocomplete="off"><div id="name-error" role="status" style="color:#ff9f91;font-size:12px;margin:-6px 0 9px"></div><div class="color-field"><label class="field" id="color-label">Цвет имени и жизней</label><div class="palette" role="group" aria-labelledby="color-label"><button type="button" class="swatch" aria-label="Белый" aria-pressed="true" data-color="0" style="--swatch:#F4F4F5"><span></span></button><button type="button" class="swatch" aria-label="Жёлтый" aria-pressed="false" data-color="1" style="--swatch:#FFE06B"><span></span></button><button type="button" class="swatch" aria-label="Оранжевый" aria-pressed="false" data-color="2" style="--swatch:#FFAA60"><span></span></button><button type="button" class="swatch" aria-label="Красный" aria-pressed="false" data-color="3" style="--swatch:#FF747F"><span></span></button><button type="button" class="swatch" aria-label="Розовый" aria-pressed="false" data-color="4" style="--swatch:#FF9CDD"><span></span></button><button type="button" class="swatch" aria-label="Фиолетовый" aria-pressed="false" data-color="5" style="--swatch:#CAA2FF"><span></span></button><button type="button" class="swatch" aria-label="Голубой" aria-pressed="false" data-color="6" style="--swatch:#79D4FF"><span></span></button><button type="button" class="swatch" aria-label="Зелёный" aria-pressed="false" data-color="7" style="--swatch:#8CE6A7"><span></span></button></div><div class="color-preview" id="color-preview"><span id="preview-name">Батыр</span><span>♥︎ 5</span></div></div><section id="build"><b>Двигатель</b><div id="engines"></div><canvas id="route" width="640" height="188"></canvas><header><b>Энергия</b><output id="energy" aria-live="polite"></output></header><div id="power"></div></section><label class="consent"><input type="checkbox" id="consent">Я подтверждаю, что мне есть 14 лет и даю согласие на то, что моё фото и ник будут видны зрителям арены до проигрыша или бездействия персонажа в течение 15 минут</label><div id="error" role="alert"></div><button class="join" id="submit">В бой!</button><small id="join-latency" style="display:block;margin-top:8px;color:#aab8ca" aria-live="off">Проверка связи…</small><a class="join-view-link" href="./?view=1">Смотреть бои</a></div></div>
 <script>
 const VERTICES=[[140/296*120,4/292*120],[292/296*120,264/292*120],[5/296*120,284/292*120]],CX=VERTICES.reduce((n,v)=>n+v[0],0)/3,CY=VERTICES.reduce((n,v)=>n+v[1],0)/3,TIPS=VERTICES.map(([x,y])=>[x-CX,y-CY]);
@@ -372,43 +372,55 @@ function sendRotation(down){
 function setRotation(down){
  if(down===rotateDown)return;
  if(down&&!joined)return;
- rotateDown=down;rotationButton().setAttribute('aria-pressed',String(down));
+ rotateDown=down;const button=rotationButton();button.setAttribute('aria-pressed',String(down));
+ button.setAttribute('aria-label',down?'Остановить ручной поворот':'Включить поворот по часовой стрелке');
+ $(window.viewerMode?'viewer-rotate-label':'rotate-label').textContent=down?'Стоп':'Поворот';
  clearInterval(rotateTimer);rotateTimer=0;
- if(down){rotateGesture=nextTurnSeq();sendRotation(true);rotateTimer=setInterval(()=>sendRotation(true),500)}
+ if(down){rotateGesture=nextTurnSeq();sendRotation(true);rotateTimer=setInterval(()=>sendRotation(true),1000)}
  else if(rotateGesture)sendRotation(false);
 }
 if(window.joinMode||window.viewerMode){
  const button=rotationButton();button.setAttribute('aria-pressed','false');
- let lastInputAt=-Infinity;
- const press=()=>{lastInputAt=performance.now();setRotation(true)};
- const release=()=>{rotatePointer=null;setRotation(false)};
+ let lastInputAt=-Infinity,pressedAt=0,latched=false,ignoreRelease=false;
+ const begin=()=>{
+  lastInputAt=pressedAt=performance.now();
+  if(rotateDown&&latched){latched=false;ignoreRelease=true;setRotation(false)}
+  else{latched=false;ignoreRelease=false;setRotation(true)}
+ };
+ const finish=(cancel=false)=>{
+  lastInputAt=performance.now();rotatePointer=null;
+  if(cancel){latched=false;ignoreRelease=false;setRotation(false);return}
+  if(ignoreRelease){ignoreRelease=false;return}
+  // A short tap stays on until the next tap. A hold ends on release.
+  if(rotateDown&&lastInputAt-pressedAt<250){latched=true;return}
+  latched=false;setRotation(false)
+ };
  button.addEventListener('pointerdown',e=>{
   if(!joined||rotatePointer!==null||(e.pointerType==='mouse'&&e.button!==0))return;
-  e.preventDefault();rotatePointer=e.pointerId;press();
-  // Some mobile browsers cannot capture a pointer. Rotation must still start.
+  e.preventDefault();rotatePointer=e.pointerId;begin();
   try{button.setPointerCapture(e.pointerId)}catch{}
  });
- const pointerRelease=e=>{if(rotatePointer===e.pointerId)release()};
- for(const event of ['pointerup','pointercancel'])window.addEventListener(event,pointerRelease,true);
- button.addEventListener('lostpointercapture',pointerRelease);
- // Touch fallback also covers browsers that omit pointer events.
+ window.addEventListener('pointerup',e=>{if(rotatePointer===e.pointerId)finish()},true);
+ window.addEventListener('pointercancel',e=>{if(rotatePointer===e.pointerId)finish(true)},true);
+ button.addEventListener('lostpointercapture',e=>{if(rotatePointer===e.pointerId)finish(true)});
  button.addEventListener('touchstart',e=>{
-  e.preventDefault();if(!joined||rotateDown)return;
-  rotatePointer=-1;press();
+  if(!joined||rotatePointer!==null)return;
+  e.preventDefault();rotatePointer=-1;begin();
  },{passive:false});
- const touchRelease=e=>{if(rotatePointer===-1&&!e.touches.length)release()};
- window.addEventListener('touchend',touchRelease,true);
- window.addEventListener('touchcancel',touchRelease,true);
+ window.addEventListener('touchend',e=>{if(rotatePointer===-1&&!e.touches.length)finish()},true);
+ window.addEventListener('touchcancel',e=>{if(rotatePointer===-1&&!e.touches.length)finish(true)},true);
  button.addEventListener('contextmenu',e=>e.preventDefault());
- button.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat&&!rotateDown)press()}});
- button.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();release()}});
- // Assistive technologies may send only a click.
- button.addEventListener('click',()=>{
-  if(!joined||rotateDown||performance.now()-lastInputAt<700)return;
-  press();setTimeout(()=>{if(rotatePointer===null)release()},45);
+ button.addEventListener('keydown',e=>{
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat&&joined&&rotatePointer===null){rotatePointer=-2;begin()}}
  });
- window.addEventListener('blur',release);window.addEventListener('pagehide',release);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)release();else if(joined)warmControl()});
+ button.addEventListener('keyup',e=>{if((e.key===' '||e.key==='Enter')&&rotatePointer===-2){e.preventDefault();finish()}});
+ button.addEventListener('click',()=>{
+  if(!joined||rotatePointer!==null||performance.now()-lastInputAt<700)return;
+  begin();if(rotateDown)latched=true;ignoreRelease=false;
+ });
+ const stop=()=>finish(true);
+ window.addEventListener('blur',stop);window.addEventListener('pagehide',stop);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(joined)warmControl()});
 }
 function receiveSelf(s){
  if(s.player){updateControl(s.player);return}
